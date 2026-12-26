@@ -1,0 +1,7 @@
+# Local Terraform files
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+.terraform.lock.hcl
+.terraform-runner_accessKeus.csv

@@ -1,0 +1,17 @@
+#!/bin/bash
+set -euxo pipefail
+
+# 1. Enable IP forwarding so Linux can route VPN traffic to the internet
+echo 'net.ipv4.ip_forward = 1' | tee -a /etc/sysctl.d/99-tailscale.conf
+echo 'net.ipv6.conf.all.forwarding = 1' | tee -a /etc/sysctl.d/99-tailscale.conf
+sysctl -p /etc/sysctl.d/99-tailscale.conf
+
+# 2. Install Tailscale
+curl -fsSL https://tailscale.com/install.sh | sh
+
+# 3. Connect automatically and advertise as an Exit Node
+tailscale up \
+  --authkey="${tailscale_auth_key}" \
+  --advertise-exit-node \
+  --hostname="aws-india-exit-node" \
+  --ssh
