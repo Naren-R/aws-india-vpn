@@ -4,4 +4,4 @@
 *.tfstate.*
 *.tfvars
 .terraform.lock.hcl
-.terraform-runner_accessKeys.csv
+terraform-runner_accessKeys.csv
