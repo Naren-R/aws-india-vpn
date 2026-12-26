@@ -179,7 +179,6 @@ tailscale up \
 *.tfstate.*
 *.tfvars
 .terraform.lock.hcl
-terraform-runner_accessKeys.csv
 ```
 
 ---
@@ -230,4 +229,3 @@ Tailscale is not in the Amazon Appstore, so install it via sideloading:
 - [x] Dedicated least-privilege IAM user (`terraform-runner`) instead of `AdministratorAccess`
 - [x] S3 state bucket private, encrypted (SSE-S3), versioned, with native state locking
 - [x] No public SSH port `22` open (only Tailscale UDP `41641` inbound)
-- [x] Local `terraform-runner_accessKeys.csv` deleted from PC and excluded in `.gitignore`
