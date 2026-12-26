@@ -13,5 +13,6 @@ curl -fsSL https://tailscale.com/install.sh | sh
 tailscale up \
   --authkey="${tailscale_auth_key}" \
   --advertise-exit-node \
+  --advertise-tags=tag:vpn-exit \
   --hostname="aws-india-exit-node" \
   --ssh
